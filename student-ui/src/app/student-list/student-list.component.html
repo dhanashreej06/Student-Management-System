@@ -1,0 +1,45 @@
+<h2>Student List</h2>
+
+<!-- 🔥 LOADING MESSAGE ONLY -->
+<div *ngIf="isLoading">Loading students...</div>
+
+<!-- 🔥 ERROR -->
+<div *ngIf="errorMessage" style="color:red">
+  {{ errorMessage }}
+</div>
+
+<!-- 🔥 ALWAYS SHOW TABLE -->
+<table border="1" width="100%">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Age</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let s of students">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.age }}</td>
+    <td>{{ s.course }}</td>
+    <td>
+      <button (click)="edit(s)">Edit</button>
+      <button (click)="delete(s.id)">Delete</button>
+    </td>
+  </tr>
+</table>
+<!-- 🔥 ALWAYS SHOW BUTTON -->
+<button (click)="addNew()">+ Add Student</button>
+
+<!-- 🔥 POPUP -->
+<div class="modal" *ngIf="showForm">
+  <div class="modal-content">
+    <app-student-form
+      [studentData]="selectedStudent"
+      (close)="closeForm($event)">
+    </app-student-form>
+  </div>
+</div>

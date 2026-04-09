@@ -1,0 +1,21 @@
+<h3>{{ student.id ? 'Update Student' : 'Add Student' }}</h3>
+
+<label>Name:</label>
+<input [(ngModel)]="student.name" />
+
+<label>Email:</label>
+<input [(ngModel)]="student.email" />
+
+<label>Age:</label>
+<input type="number" [(ngModel)]="student.age" />
+
+<label>Course:</label>
+<input [(ngModel)]="student.course" />
+
+<br><br>
+
+<button (click)="save()">
+  {{ student.id ? 'Update' : 'Save' }}
+</button>
+
+<button (click)="cancel()">Cancel</button>
